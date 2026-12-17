@@ -1,0 +1,16 @@
+digraph classes {
+  rankdir=TB; nodesep=0.5; ranksep=0.9; bgcolor="white";
+  node [fontname="DejaVu Sans", fontsize=13, shape=record, style=filled, fillcolor="#eef3fb", color="#33557f"];
+  edge [fontname="DejaVu Sans", fontsize=12, color="#33557f"];
+
+  EP [label="{«record»\nEmployeePerformance|salary: double\lkpiPercent: double\lrating: int\lyears: int\l|salary()\lkpiPercent()\lrating()\lyears()\l}"];
+  BC [label="{BonusCalculator|KPI_BOUNDARY = 80\lSENIORITY_YEARS = 10 (вариант 2)\l|+ calculate(EmployeePerformance): double\l- validate(EmployeePerformance): void\l}"];
+  SC [label="{SelfCheck|18 базовых + 6 проверок варианта\l|+ main(String[]): void\l+ addSeniorBonusTest(int years): boolean\l~ processFile(Path): boolean\l~ interactive(): boolean\l}"];
+  BT [label="{BonusCalculatorTest|boundary tests: 79.99/80.00, 10/11, 0/100\linvalid input tests: assertThrows (R2)\lparameterized tests: @CsvSource\lvariant tests: addSeniorBonusTest\lindependence test (R4)\l|27 запусков, JUnit 5\l}"];
+
+  BC -> EP [label="использует", arrowhead=vee, style=dashed];
+  SC -> BC [label="вызывает", arrowhead=vee, style=dashed];
+  BT -> BC [label="тестирует", arrowhead=vee, style=dashed];
+  BT -> SC [label="addSeniorBonusTest", arrowhead=vee, style=dashed];
+  BT -> EP [label="создаёт", arrowhead=vee, style=dashed];
+}

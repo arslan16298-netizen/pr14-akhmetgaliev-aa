@@ -1,0 +1,28 @@
+digraph activity {
+  rankdir=TB; nodesep=0.5; ranksep=0.5; bgcolor="white";
+  node [fontname="DejaVu Sans", fontsize=14, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#33557f", margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=13, color="#33557f"];
+
+  start [label="Начало", shape=oval, fillcolor="#d9ead3"];
+  n1 [label="Прочитать правило R1–R5\nи существующий код BonusCalculator"];
+  n2 [label="A1: Выделить граничные случаи:\n79.99 / 80.00 (R3), salary 0 / −1 (R2),\nrating 0 / 1 / 5 / 6, years 10 / 11 (вариант 2)"];
+  v1 [label="Вариант 2, часть А:\nпроверить новую границу стажа\nyears > 10 (10 → нет надбавки, 11 → 0.02)", fillcolor="#fff2cc", color="#b8860b"];
+  n3 [label="Написать тест\n(один дефект — один тест, R5)"];
+  n4 [label="Тест падает ожидаемо\n(красный)?", shape=diamond, fillcolor="#fce5cd", color="#b45f06"];
+  n5 [label="Исправить минимальный участок\nреализации (точечно)"];
+  n6 [label="Запустить весь набор тестов\nmvn test"];
+  n7 [label="Все тесты зелёные?", shape=diamond, fillcolor="#fce5cd", color="#b45f06"];
+  n8 [label="Добавить следующий случай"];
+  v2 [label="Вариант 2, часть Б:\nвызвать addSeniorBonusTest(years)\nи проверить true / false", fillcolor="#fff2cc", color="#b8860b"];
+  n9 [label="Рефакторинг: убрать дубли,\nпереименовать, повторно mvn test"];
+  end [label="Завершение", shape=oval, fillcolor="#d9ead3"];
+
+  start -> n1 -> n2 -> v1 -> n3 -> n4;
+  n4 -> n3 [label="нет: тест зелёный —\nусилить тест", style=dashed, color="#cc0000", fontcolor="#cc0000"];
+  n4 -> n5 [label="да"];
+  n5 -> n6 -> n7;
+  n7 -> n8 [label="нет"];
+  n8 -> n3 [label="следующий случай", style=dashed, color="#cc0000", fontcolor="#cc0000"];
+  n7 -> v2 [label="да"];
+  v2 -> n9 -> end;
+}
